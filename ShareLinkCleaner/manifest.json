@@ -1,0 +1,1 @@
+{"name":"ShareLinkCleaner","description":"Cleans Douyin and Bilibili share links (resolving short links) before sending, so they don't leak tracking data.","authors":[{"name":"ouqiting","id":"0"}],"main":"index.js","vendetta":{"icon":"ic_link_24px"},"hash":"K6U1Og5MpXZqq3/0ecAF3bH7h/d1xcV1pWCMVZ4KL7M="}
