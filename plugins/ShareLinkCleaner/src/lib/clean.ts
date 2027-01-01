@@ -1,6 +1,7 @@
 // Short link, optionally followed by Douyin's share code like " :4pm 04/23 q@r.Eh fbA:/"
 const SHORT_LINK_RE = /(https?:\/\/(?:b23\.tv|v\.douyin\.com)\/[\w-]+\/?)(?:[ \t]+(?:(?!https?:)[\w@.:/ \t]){0,60}?:\/)?/gi;
 const BILIBILI_VIDEO_RE = /https?:\/\/(?:(?:www|m)\.)?bilibili\.com\/video\/(BV[0-9A-Za-z]{10}|av\d+)(?:[/?#][\w\-.~:/?#@!$&'*+,;=%]*)?/gi;
+const X_QUERY_RE = /(https?:\/\/(?:(?:www|mobile)\.)?(?:x|twitter)\.com\/[\w\-./%]*)\?[\w\-.~:/?#@!$&'*+,;=%]*/gi;
 const SHORT_HOST_RE = /^https?:\/\/(?:b23\.tv|v\.douyin\.com)\//i;
 const DOUYIN_SHARE_RE = /^https?:\/\/[^/?#]*douyin\.com\/share\/(\w+)\/(\d+)/i;
 // Hermes' URL polyfill lacks hostname/pathname, so split manually
@@ -51,5 +52,6 @@ export async function cleanContent(content: string) {
 
     return content
         .replace(SHORT_LINK_RE, (_, link: string) => resolved.get(link)!)
-        .replace(BILIBILI_VIDEO_RE, (_, id: string) => `https://www.bilibili.com/video/${id}`);
+        .replace(BILIBILI_VIDEO_RE, (_, id: string) => `https://www.bilibili.com/video/${id}`)
+        .replace(X_QUERY_RE, "$1");
 }

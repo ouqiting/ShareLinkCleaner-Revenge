@@ -1,6 +1,6 @@
 {
     "name": "ShareLinkCleaner",
-    "description": "Cleans Douyin and Bilibili share links (resolving short links) before sending, so they don't leak tracking data.",
+    "description": "Cleans Douyin, Bilibili and X share links (resolving short links) before sending, so they don't leak tracking data.",
     "authors": [
         {
             "name": "ouqiting",
